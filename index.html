@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My love 🌻</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff1a8, #ffd36e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  width: 90vw;
+  max-width: 360px;
+  height: 220px;
+  background: #f5f5f5;
+  border-radius: 14px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+/* Envelope flap */
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 14px;
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 88vw;
+  max-width: 340px;
+  max-height: 70vh;
+  background: rgba(255,255,255,0.97);
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+  overflow-y: auto;
+  transition: transform 1.8s ease;
+}
+
+/* Show letter */
+.envelope.open .letter {
+  transform: translateX(-50%) translateY(-120%);
+}
+
+/* Text */
+h1 {
+  color: #d4a300;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #444;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.signature {
+  margin-top: 18px;
+  font-style: italic;
+  color: #d4a300;
+}
+
+/* Sunflowers */
+.sunflower {
+  position: fixed;
+  font-size: 26px;
+  opacity: 0.8;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-120vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="letter">
+    <h1>My chia 💕</h1>
+    <p>
+      I never really believed that the universe gives second chances in the most beautiful way, until you came back into my life. 
+      Your return reminded me of everything I once hoped for, everything I prayed for quietly. I appreciate you so much, po, more 
+      than I can ever fully put into words. Thank you for coming back, for choosing me again, and for trusting your heart with mine. 
+      This time, opo, I promise you that I will never let you go. I will stay through the calm days and the difficult ones, through 
+      silence and through laughter. I will protect what we have, nurture it, and love you with patience, consistency, and sincerity. 
+      You are my sunflower, the light that keeps turning my world toward warmth and hope. Mahal na mahal kita, always, in all ways, 
+      and in every version of tomorrow.
+    </p>
+    <div class="signature">
+      Your one and only,<br>
+      Dajis
+    </div>
+  </div>
+</div>
+
+<script>
+function openEnvelope() {
+  document.querySelector(".envelope").classList.toggle("open");
+}
+
+function createSunflower() {
+  const s = document.createElement("div");
+  s.className = "sunflower";
+  s.innerHTML = "🌻";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = 10 + Math.random() * 8 + "s";
+  document.body.appendChild(s);
+
+  setTimeout(() => s.remove(), 20000);
+}
+
+setInterval(createSunflower, 800);
+</script>
+
+</body>
+</html>
